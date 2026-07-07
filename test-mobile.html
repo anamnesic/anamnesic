@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Mobile Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f5f8;
+        }
+        .container {
+            max-width: 768px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .mockup {
+            border: 2px solid #ccc;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            height: 600px;
+            position: relative;
+        }
+        .mobile-header {
+            background: #f9fdfe;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hamburger {
+            width: 24px;
+            height: 24px;
+            background: #64748b;
+            border-radius: 4px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .logo img {
+            width: 32px;
+            height: 32px;
+            background: #299675;
+            border-radius: 6px;
+        }
+        .profile-circle {
+            width: 36px;
+            height: 36px;
+            background: #99f6e4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d9488;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .content {
+            padding: 20px;
+            height: calc(100% - 56px);
+            overflow-y: auto;
+        }
+        .sidebar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 256px;
+            height: 100%;
+            background: #f9fdfe;
+            border-right: 1px solid #e2e8f0;
+            transform: translateX(-100%);
+            transition: transform 0.2s;
+            z-index: 50;
+        }
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        .sidebar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+        .description {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .description h3 {
+            margin-top: 0;
+            color: #334155;
+        }
+        .steps {
+            margin-left: 20px;
+        }
+        .steps li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Teste de Layout Mobile</h2>
+        <div class="mockup">
+            <div class="mobile-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="hamburger"></div>
+                    <div class="logo">
+                        <div class="logo-img"></div>
+                        AUDIO<span style="color: #299675;">MED</span>
+                    </div>
+                </div>
+                <div class="profile-circle">M</div>
+            </div>
+            <div class="content">
+                <h3>Conteúdo da Página</h3>
+                <p>No mobile, o perfil do usuário agora aparece como uma bolinha no canto superior direito da barra de navegação.</p>
+                <p>A sidebar abre ao clicar no ícone de hambúrguer ou na bolinha do perfil.</p>
+            </div>
+            <div class="sidebar">
+                <!-- Conteúdo da sidebar -->
+            </div>
+        </div>
+        <div class="description">
+            <h3>Mudanças implementadas:</h3>
+            <ol class="steps">
+                <li><strong>Ícone de perfil no header mobile</strong>: Adicionado botão com bolinha circular contendo a inicial do nome do usuário</li>
+                <li><strong>Header mobile redesenhado</strong>: Agora tem espaço para o logo e ícone de perfil</li>
+                <li><strong>Botão de fechar sidebar</strong>: Adicionado botão "X" para fechar a sidebar no mobile</li>
+                <li><strong>Perfil removido da sidebar no mobile</strong>: O perfil completo só aparece na sidebar no desktop</li>
+                <li><strong>Melhor interação mobile</strong>: Hook useMobileInteraction para detectar clique fora e tecla Escape</li>
+            </ol>
+            <p><strong>Testar</strong>: O ícone de perfil deve abrir a sidebar quando clicado, e a sidebar deve fechar ao clicar fora, no botão "X" ou pressionar Escape.</p>
+        </div>
+    </div>
+</body>
+</html>
