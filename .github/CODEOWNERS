@@ -1,0 +1,20 @@
+# Codeowners — Anamnesic / Odonto
+# Pessoas ou times responsáveis por revisão automática de PRs
+
+# Padrão — todos os arquivos
+*       @anamnesic/admin
+
+# Frontend
+/src/**           @anamnesic/dev-frontend
+
+# Backend / Firebase
+/firebase.json    @anamnesic/dev-backend
+/firestore.rules  @anamnesic/dev-backend
+/firestore.indexes.json  @anamnesic/dev-backend
+
+# Scripts
+/scripts/**       @anamnesic/dev-ops
+
+# Documentação
+/docs/**          @anamnesic/docs
+*.md              @anamnesic/docs
