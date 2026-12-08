@@ -15,9 +15,6 @@
     "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
-    "@anamnesic/core": "git+https://github.com/chronokairo-ai/monorepo.git#packages/anamnesic-core",
-    "@anamnesic/forms": "git+https://github.com/chronokairo-ai/monorepo.git#packages/anamnesic-forms",
-    "@anamnesic/ui": "git+https://github.com/chronokairo-ai/monorepo.git#packages/anamnesic-ui",
     "@tailwindcss/vite": "^4.2.1",
     "firebase": "^12.10.0",
     "lucide-react": "^0.575.0",

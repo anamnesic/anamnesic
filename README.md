@@ -2,21 +2,9 @@
 
 # 🦷 Anamnesic — ERP para Clínicas Odontológicas — MVP
 
-Monorepo do **Anamnesic** — parte do ecossistema **ChronoKairo AI**. Consumido pelos apps da org `chronokairo-ai` para as verticais clínicas.
+Projeto do **Anamnesic** — organização independente **anamnesic**. Não depende de nenhuma outra organização.
 
 > Plataforma para clínicas de todas as especialidades, começando pela **saúde ocupacional** (em produção na Audiomed) e expandindo para odontologia, clínicas gerais, terapias, estética, laboratório, imagem e veterinária.
-
-## 📦 Frontend Unificado
-
-Este repositório é o **frontend único** (`@anamnesic/front`) que consome os pacotes compartilhados do monorepo `chronokairo-ai/monorepo`:
-
-| Pacote | Nome npm | Função |
-|--------|----------|--------|
-| `@anamnesic/core` | Auth, multi-tenant, agenda, fila/recepção, faturamento Pix, assinatura PAdES/A1 |
-| `@anamnesic/forms` | Motor de anamnese dinâmica por JSON Schema |
-| `@anamnesic/ui` | Design system e componentes compartilhados |
-
-Todos são consumidos como dependências via Git do monorepo `chronokairo-ai/monorepo`.
 
 ---
 
@@ -40,7 +28,10 @@ Todos são consumidos como dependências via Git do monorepo `chronokairo-ai/mon
 ## Verticais por Especialidade
 
 ### 1. Saúde Ocupacional — EM PRODUÇÃO
-Atendimento B2B com ASO digital, PGR, PCMSO e eSocial (S-2220).
+
+**Descrição:** Atendimento B2B com ASO digital, PGR, PCMSO e eSocial (S-2220).
+
+**Funcionalidades específicas:**
 - Triagem e identificação do trabalhador
 - Protocolo da função — checklist de exames e regras
 - Distribuição por sala — fila em tempo real conforme exames programados
@@ -48,7 +39,10 @@ Atendimento B2B com ASO digital, PGR, PCMSO e eSocial (S-2220).
 - Emissão digital — ASO com QR de verificação e S-2220 em XML
 
 ### 2. Odontologia — EM DESENVOLVIMENTO
-Odontograma e planos de tratamento por dente e face.
+
+**Descrição:** Odontograma e planos de tratamento por dente e face.
+
+**Funcionalidades específicas:**
 - Odontograma — status por dente, tratamento histórico, medições periodontais
 - Planos de tratamento — procedimentos CDT-codificados, consentimentos assinados
 - Faturamento — honorários por procedimento, claims de seguro, ledger do paciente
@@ -56,7 +50,10 @@ Odontograma e planos de tratamento por dente e face.
 - Relatórios — produção diária, contas a receber, listas de recall
 
 ### 3. Clínicas e Especialidades — PLANEJADO
-Clínica geral, pediatria, dermatologia, ginecologia e oftalmologia.
+
+**Descrição:** Clínica geral, pediatria, dermatologia, ginecologia e oftalmologia. Recepção, triagem, consulta e receita.
+
+**Funcionalidades específicas:**
 - Recepção e cadastro de pacientes
 - Triagem clínica
 - Consulta médica com prontuário
@@ -64,34 +61,49 @@ Clínica geral, pediatria, dermatologia, ginecologia e oftalmologia.
 - Formulários de anamnese configuráveis por especialidade
 
 ### 4. Terapias e Reabilitação — PLANEJADO
-Fisioterapia, psicologia, fonoaudiologia e TEA.
+
+**Descrição:** Fisioterapia, psicologia, fonoaudiologia e TEA. Pacotes de sessões, agenda recorrente e evolução.
+
+**Funcionalidades específicas:**
 - Pacotes de sessões
 - Agenda recorrente
 - Evolução do paciente
 
 ### 5. Estética e Harmonização — PLANEJADO
-Mapa facial e corporal, registro de antes e depois, termos assinados digitalmente.
+
+**Descrição:** Mapa facial e corporal, registro de antes e depois, termos assinados digitalmente.
+
+**Funcionalidades específicas:**
 - Mapa facial e corporal
 - Registro de antes e depois (fotos)
 - Termos de consentimento assinados digitalmente
 - Prontuário estético
 
 ### 6. Laboratório e Imagem — PLANEJADO
-Pedido, coleta ou exame, laudo e liberação, com integração a equipamentos.
+
+**Descrição:** Pedido, coleta ou exame, laudo e liberação, com integração a equipamentos.
+
+**Funcionalidades específicas:**
 - Pedido de exame
 - Coleta/agendamento de coleta
 - Laudo e liberação
 - Integração com equipamentos de laboratório/imagem
 
 ### 7. Veterinária — PLANEJADO
-Tutor e animal como cadastros próprios, vacinas e internação.
+
+**Descrição:** Tutor e animal como cadastros próprios, vacinas e internação.
+
+**Funcionalidades específicas:**
 - Cadastro de tutores e animais
 - Vacinas e carteira de vacinação
 - Internação
 - Prontuário veterinário
 
 ### 8. Portal do Paciente e da Empresa — PLANEJADO
-Um só acesso para agendar, baixar exames e receitas ou, no RH, os ASOs.
+
+**Descrição:** Um só acesso para agendar, baixar exames e receitas ou, no RH, os ASOs.
+
+**Funcionalidades específicas:**
 - Agendamento de consultas/exames pelo paciente
 - Download de exames e receitas
 - Portal do RH — acesso aos ASOs dos colaboradores
@@ -110,29 +122,43 @@ O MVP cobre apenas o essencial para a clínica **abrir as portas, atender pacien
 ## Módulos do MVP
 
 ### 1. 👤 Cadastro de Pacientes
+
 O mínimo necessário para identificar e tratar o paciente.
+
 **Campos obrigatórios:** Nome completo, CPF, Data de nascimento, Telefone (WhatsApp preferencial), E-mail, Alergias e observações de saúde relevantes.
-**Funcionalidades:** Cadastrar, editar e buscar pacientes; Campo de observações livres; Status: Ativo / Inativo; Histórico de consultas vinculado ao cadastro.
+
+**Funcionalidades:** Cadastrar, editar e buscar pacientes; Campo de observações livres (alergias, medicamentos, avisos); Status: Ativo / Inativo; Histórico de consultas vinculado ao cadastro.
 
 ### 2. 📅 Agenda
+
 O coração da operação diária.
-**Funcionalidades:** Visualização diária e semanal por dentista; Agendar consulta (paciente, data, horário, dentista, procedimento, duração); Status da consulta: Agendado → Confirmado → Realizado → Cancelado / Falta; Bloqueio de horários (almoço, reunião, folga); Busca de próximo horário disponível; Editar e cancelar agendamentos com registro do motivo.
+
+**Funcionalidades:** Visualização diária e semanal por dentista; Agendar consulta: paciente, data, horário, dentista, procedimento, duração; Status da consulta: Agendado → Confirmado → Realizado → Cancelado / Falta; Bloqueio de horários (almoço, reunião, folga); Busca de próximo horário disponível; Editar e cancelar agendamentos com registro do motivo.
 
 ### 3. 📋 Prontuário Básico
+
 Registro clínico mínimo para continuidade do tratamento.
-**Funcionalidades:** Odontograma digital; Plano de tratamento simples; Evolução clínica por consulta; Emissão de receita e atestado em PDF; Upload de imagens e radiografias por consulta.
+
+**Funcionalidades:** Odontograma digital (marcação de condições e procedimentos por dente); Plano de tratamento simples: lista de procedimentos planejados com status (Pendente / Realizado); Evolução clínica por consulta: campo de texto livre com data, dentista e procedimento realizado; Emissão de receita e atestado em PDF (template padrão); Upload de imagens e radiografias por consulta.
 
 ### 4. 💰 Financeiro Básico
+
 Controle do que entra e sai, sem complexidade contábil.
-**Funcionalidades:** Lançamento de receitas por consulta (valor, forma de pagamento, status: Pago / Pendente); Formas de pagamento: dinheiro, PIX, cartão débito, cartão crédito, convênio; Lançamento de despesas; Categorias de despesa: Aluguel, Materiais, RH, Equipamentos, Outros; Fluxo de caixa simples; Relatório mensal de receita x despesa; Controle de parcelas de tratamento.
+
+**Funcionalidades:** Lançamento de receitas por consulta (valor, forma de pagamento, status: Pago / Pendente); Formas de pagamento: dinheiro, PIX, cartão débito, cartão crédito, convênio; Lançamento de despesas (categoria, valor, data, fornecedor); Categorias de despesa: Aluguel, Materiais, RH, Equipamentos, Outros; Fluxo de caixa simples: entradas e saídas do período; Relatório mensal de receita x despesa; Controle de parcelas de tratamento.
 
 ### 5. 📦 Estoque Mínimo
+
 Apenas para não ficar sem material crítico.
+
 **Funcionalidades:** Cadastro de produtos com quantidade em estoque e estoque mínimo; Registrar entrada (compra) e saída (uso em procedimento); Alerta visual de itens abaixo do mínimo.
 
 ### 6. 👥 Usuários e Acesso
+
 Controle básico de quem acessa o quê.
-**Perfis:** Administrador, Dentista, Recepcionista.
+
+**Perfis:** Administrador — acesso total; Dentista — agenda própria, prontuário, sem acesso financeiro completo; Recepcionista — agenda, cadastro de pacientes, financeiro básico.
+
 **Funcionalidades:** Cadastro de usuários com login e senha; Permissões por perfil pré-definido; Log básico de acessos.
 
 ---
@@ -192,33 +218,10 @@ Fase 3 (Mês 7–12)
 
 ---
 
-## Monorepo ChronoKairo AI
-
-Este repositório faz parte do monorepo `chronokairo-ai/monorepo` que contém:
-
-| Pacote | Nome npm | Propósito |
-|--------|----------|-----------|
-| `packages/anamnesic-core` | `@anamnesic/core` | Auth, multi-tenant, agenda, fila/recepção, faturamento Pix, assinatura PAdES/A1 |
-| `packages/anamnesic-forms` | `@anamnesic/forms` | Motor de anamnese dinâmica por JSON Schema |
-| `packages/anamnesic-ui` | `@anamnesic/ui` | Design system e componentes compartilhados do Anamnesic |
-
-| App | Nome npm | Propósito |
-|--------|----------|-----------|
-| `apps/sst` | — | tpt-doctor — Medicina Ocupacional (B2B, eSocial, ASO, PGR, PCMSO) |
-| `apps/odonto` | — | Oradent — Odontologia (Odontograma, planos por dente/face) |
-| `apps/clinic` | — | Clinicdesk — Policlínica, Clínica Geral e Especialidades Médicas |
-| `apps/therapy` | — | Chironium — Sessões Recorrentes e Reabilitação (Fisio, Psicologia, Fono, TEA) |
-| `apps/vet` | — | OpenVPM — Clínicas Veterinárias (Modelo Tutor → Pet, vacinas, internação) |
-| `apps/portal` | — | Portal unificado do Paciente / Empresa (agendamento, exames, ASOs, Pix) |
-| `apps/aesthetics` | — | Estética e Harmonização (Mapa facial/corporal, antes/depois, termos PAdES) |
-| `apps/diagnostics` | — | Laboratório de Análises Clínicas e Diagnóstico por Imagem (Laudos, coleta, DICOM) |
-
----
-
 ## Estimativa de esforço
 
 | Módulo | Complexidade | Prioridade |
-|---|---|---|
+|--------|-------------|------------|
 | Cadastro de Pacientes | Baixa | 🔴 Crítico |
 | Agenda | Média | 🔴 Crítico |
 | Prontuário Básico | Média | 🔴 Crítico |
