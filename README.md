@@ -6,6 +6,18 @@ Monorepo do **Anamnesic** — parte do ecossistema **ChronoKairo AI**. Consumido
 
 > Plataforma para clínicas de todas as especialidades, começando pela **saúde ocupacional** (em produção na Audiomed) e expandindo para odontologia, clínicas gerais, terapias, estética, laboratório, imagem e veterinária.
 
+## 📦 Frontend Unificado
+
+Este repositório é o **frontend único** (`@anamnesic/front`) que consome os pacotes compartilhados do monorepo `chronokairo-ai/monorepo`:
+
+| Pacote | Nome npm | Função |
+|--------|----------|--------|
+| `@anamnesic/core` | Auth, multi-tenant, agenda, fila/recepção, faturamento Pix, assinatura PAdES/A1 |
+| `@anamnesic/forms` | Motor de anamnese dinâmica por JSON Schema |
+| `@anamnesic/ui` | Design system e componentes compartilhados |
+
+Todos são consumidos como dependências via Git do monorepo `chronokairo-ai/monorepo`.
+
 ---
 
 ## Visão Geral (Plataforma Base)

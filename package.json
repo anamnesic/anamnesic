@@ -1,8 +1,9 @@
 {
-  "name": "clinic",
+  "name": "@anamnesic/front",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "description": "Anamnesic Frontend Unificado - Ponto de entrada único para todas as verticais clínicas",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -14,6 +15,9 @@
     "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
+    "@anamnesic/core": "git+https://github.com/chronokairo-ai/monorepo.git#packages/anamnesic-core",
+    "@anamnesic/forms": "git+https://github.com/chronokairo-ai/monorepo.git#packages/anamnesic-forms",
+    "@anamnesic/ui": "git+https://github.com/chronokairo-ai/monorepo.git#packages/anamnesic-ui",
     "@tailwindcss/vite": "^4.2.1",
     "firebase": "^12.10.0",
     "lucide-react": "^0.575.0",
