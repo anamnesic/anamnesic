@@ -1,0 +1,47 @@
+{
+  "name": "@anamnesic/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./auth": {
+      "types": "./src/auth/index.d.ts",
+      "import": "./src/auth/index.js"
+    },
+    "./services": {
+      "types": "./src/services/index.d.ts",
+      "import": "./src/services/index.js"
+    },
+    "./lib": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/index.js"
+    },
+    "./utils": {
+      "types": "./src/utils/index.d.ts",
+      "import": "./src/utils/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "echo 'No dev server'",
+    "build": "echo 'No build step'",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "firebase": "^12.10.0",
+    "lucide-react": "^0.575.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "eslint": "^8.55.0"
+  },
+  "description": "Anamnesic Core: auth, multi-tenant, agenda, fila/recepção, faturamento Pix, assinatura PAdES/A1",
+  "keywords": ["anamnesic", "core", "auth", "tenant", "healthcare"],
+  "license": "MIT"
+}
