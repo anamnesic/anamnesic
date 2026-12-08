@@ -1,0 +1,15 @@
+[submodule "apps/sst"]
+	path = apps/sst
+	url = https://github.com/PhillipC05/tpt-doctor.git
+[submodule "apps/odonto"]
+	path = apps/odonto
+	url = https://github.com/MukundaKatta/Oradent.git
+[submodule "apps/clinic"]
+	path = apps/clinic
+	url = https://github.com/pvtltdpratik/clinicdesk.git
+[submodule "apps/therapy"]
+	path = apps/therapy
+	url = https://github.com/sealambda/chironium.git
+[submodule "apps/vet"]
+	path = apps/vet
+	url = https://github.com/Dariogarofalo/openvpm.git
